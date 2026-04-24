@@ -1,0 +1,71 @@
+{
+  "name": "onedrive-packt-library",
+  "base_url": "https://onedrive.live.com",
+  "created_at": "2026-04-23T00:00:00",
+  "description": "OneDrive Packt Library — navigate to book folders, select chapters, download as zip.",
+  "auth_note": "Run 'dcc nav-agent learn onedrive-auth https://onedrive.live.com --save-storage' first to save Microsoft login state.",
+  "flows": {
+    "navigate_to_library": {
+      "description": "Navigate to the packt_library folder",
+      "steps": [
+        {"action": "goto", "url": "https://onedrive.live.com/?id=%2Fpersonal%2F8edfba72905f0c16%2FDocuments%2Fpackt_library&view=0", "note": "Direct URL to packt_library"},
+        {"action": "wait_for_selector", "selector": "[role='grid']", "note": "Wait for file list to load"}
+      ]
+    },
+    "open_book_folder": {
+      "description": "Click into a book folder by name",
+      "steps": [
+        {"action": "click", "selector": "button:has-text('BOOK_NAME_PLACEHOLDER')", "note": "Click the book folder. Replace BOOK_NAME_PLACEHOLDER with exact folder name."},
+        {"action": "wait_for_selector", "selector": "[role='grid']", "note": "Wait for chapter list to load"}
+      ]
+    },
+    "select_chapters_and_download": {
+      "description": "Select specific chapters by Ctrl+click, then download as zip",
+      "steps": [
+        {"action": "click", "selector": "div[role='row']:has-text('CHAPTER_1_TEXT')", "note": "Click first chapter row"},
+        {"action": "ctrl_click", "selector": "div[role='row']:has-text('CHAPTER_2_TEXT')", "note": "Ctrl+click additional chapters"},
+        {"action": "click", "selector": "[role='menuitem']:has-text('Download')", "note": "Click Download in command bar"},
+        {"action": "wait", "value": "5000", "note": "Wait for zip download to complete"}
+      ]
+    },
+    "search_for_book": {
+      "description": "Use OneDrive search to find a book folder",
+      "steps": [
+        {"action": "click", "selector": "[role='searchbox']", "note": "Click search box"},
+        {"action": "fill", "selector": "[role='searchbox']", "value": "SEARCH_TERM_PLACEHOLDER", "note": "Type book name"},
+        {"action": "press", "value": "Enter", "note": "Execute search"},
+        {"action": "wait", "value": "3000", "note": "Wait for results"}
+      ]
+    }
+  },
+  "selectors": {
+    "file_grid": "[role='grid']",
+    "search_box": "[role='searchbox']",
+    "download_button": "[role='menuitem']:has-text('Download')",
+    "breadcrumb_back": "button:has-text('packt_library')",
+    "select_all": "checkbox[aria-label='Select all rows']",
+    "row_by_text": "div[role='row']:has-text('TEXT')"
+  },
+  "known_books": [
+    "50 Algorithms Every Programmer Should Know - Second Edition",
+    "AWS for Solutions Architects - Second Edition",
+    "Big Data on Kubernetes",
+    "Cloud Native Architectures",
+    "Efficient Algorithm Design",
+    "Go Programming for professionals",
+    "Hands-On Data Structures and Algorithms with Python - Third Edition",
+    "Kubernetes – An Enterprise Guide - Third Edition",
+    "Kubernetes Anti-Patterns",
+    "Mastering Elastic Kubernetes Service on AWS",
+    "Mastering Kubernetes - Fourth Edition",
+    "The Kubernetes Bible - Second Edition",
+    "The Kubernetes Operator Framework Book"
+  ],
+  "notes": [
+    "Microsoft auth required — save storage state first",
+    "OneDrive uses virtualized grids — not all rows are in DOM at once",
+    "Use search when a book folder isn't visible after scrolling",
+    "Downloads of multiple files come as a zip",
+    "Ctrl+click for multi-select on Windows, Cmd+click on Mac"
+  ]
+}

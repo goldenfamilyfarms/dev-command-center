@@ -1,0 +1,12 @@
+typer>=0.12.0
+rich>=13.7.0
+pydantic>=2.6.0
+python-dotenv>=1.0.0
+GitPython>=3.1.43
+requests>=2.31.0
+PyYAML>=6.0.1
+# Optional:
+# playwright>=1.44.0
+# notion-client>=2.2.1
+# openai>=1.30.0
+# anthropic>=0.25.0

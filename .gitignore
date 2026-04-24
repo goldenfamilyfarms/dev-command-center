@@ -1,0 +1,42 @@
+# Secrets — NEVER commit these
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Playwright
+automation/navigation/storage/chrome-profile/
+automation/navigation/storage/*_storage_state.json
+automation/navigation/snapshots/
+
+# Downloaded files
+.playwright-mcp/
+downloads/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Outputs that are regenerated
+dev-command-center/outputs/
+dev-command-center/logs/
+dev-command-center/reports/
+dev-command-center/commands/
+
+# Debug screenshots
+debug_*.png
+
+# Kiro
+.kiro/

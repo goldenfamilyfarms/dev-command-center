@@ -1,0 +1,77 @@
+{
+  "name": "notebooklm",
+  "base_url": "https://notebooklm.google.com",
+  "created_at": "2026-04-23T00:00:00",
+  "description": "NotebookLM — create notebook, upload sources, run prompts. Requires Google auth.",
+  "auth_note": "Run 'dcc nav-agent learn notebooklm-auth https://notebooklm.google.com --save-storage' first to save Google login state.",
+  "flows": {
+    "create_notebook": {
+      "description": "Create a new notebook and rename it",
+      "steps": [
+        {"action": "goto", "url": "https://notebooklm.google.com", "note": "Navigate to NotebookLM home"},
+        {"action": "wait_for_selector", "selector": "button:has-text('Create new')", "note": "Wait for page load"},
+        {"action": "click", "selector": "button:has-text('Create new')", "note": "Click Create new notebook"},
+        {"action": "wait", "value": "2000", "note": "Wait for notebook to initialize"},
+        {"action": "click", "selector": "button:has-text('Close')", "note": "Close the add-sources dialog"},
+        {"action": "click", "selector": "editable-project-title input, editable-project-title [role='textbox']", "note": "Click notebook title to edit"},
+        {"action": "press", "value": "Control+a", "note": "Select all text in title"},
+        {"action": "fill", "selector": "editable-project-title input, editable-project-title [role='textbox']", "value": "NOTEBOOK_TITLE_PLACEHOLDER", "note": "Type new title"},
+        {"action": "press", "value": "Enter", "note": "Confirm title"}
+      ]
+    },
+    "upload_sources": {
+      "description": "Upload PDF files as sources to the current notebook",
+      "steps": [
+        {"action": "click", "selector": "button:has-text('Add source')", "note": "Open add sources panel"},
+        {"action": "wait", "value": "1000"},
+        {"action": "click", "selector": "button:has-text('Upload files')", "note": "Click Upload files — triggers file chooser"},
+        {"action": "file_upload", "value": "FILE_PATHS_PLACEHOLDER", "note": "Upload files via file chooser dialog. Replace value with comma-separated absolute paths."},
+        {"action": "wait", "value": "5000", "note": "Wait for upload and processing"}
+      ]
+    },
+    "generate_audio_overview": {
+      "description": "Generate an Audio Overview with custom prompt",
+      "steps": [
+        {"action": "click", "selector": "button:has-text('Audio Overview')", "note": "Open Audio Overview panel in Studio"},
+        {"action": "wait", "value": "1000"},
+        {"action": "click", "selector": "input[type='radio'][value='Long'], label:has-text('Long')", "note": "Select Long length — try radio or label"},
+        {"action": "click", "selector": "[placeholder*='focus'], textarea", "note": "Click the focus/prompt textbox"},
+        {"action": "fill", "selector": "[placeholder*='focus'], textarea", "value": "AUDIO_PROMPT_PLACEHOLDER", "note": "Paste the audio prompt"},
+        {"action": "click", "selector": "button:has-text('Generate')", "note": "Start generation"},
+        {"action": "wait", "value": "3000", "note": "Generation starts async — check Studio panel for progress"}
+      ]
+    },
+    "run_chat_prompt": {
+      "description": "Run a prompt in the Chat panel",
+      "steps": [
+        {"action": "click", "selector": "[placeholder*='Start typing'], [role='textbox']", "note": "Click chat input"},
+        {"action": "fill", "selector": "[placeholder*='Start typing'], [role='textbox']", "value": "CHAT_PROMPT_PLACEHOLDER", "note": "Paste the prompt"},
+        {"action": "click", "selector": "button:has-text('Submit'), button[aria-label='Submit']", "note": "Submit the prompt"},
+        {"action": "wait", "value": "10000", "note": "Wait for response generation"}
+      ]
+    }
+  },
+  "selectors": {
+    "create_new_button": "button:has-text('Create new')",
+    "notebook_title": "editable-project-title input, editable-project-title [role='textbox']",
+    "add_source_button": "button:has-text('Add source')",
+    "upload_files_button": "button:has-text('Upload files')",
+    "close_dialog": "button:has-text('Close')",
+    "audio_overview_button": "button:has-text('Audio Overview')",
+    "slide_deck_button": "button:has-text('Slide Deck')",
+    "reports_button": "button:has-text('Reports')",
+    "infographic_button": "button:has-text('Infographic')",
+    "generate_button": "button:has-text('Generate')",
+    "chat_input": "[placeholder*='Start typing'], [role='textbox']",
+    "submit_button": "button:has-text('Submit'), button[aria-label='Submit']",
+    "long_radio": "input[type='radio'][value='Long'], label:has-text('Long')",
+    "focus_textbox": "[placeholder*='focus'], textarea"
+  },
+  "notes": [
+    "Google auth required — use storage state from 'dcc nav-agent learn notebooklm-auth' to skip login",
+    "NotebookLM has no official API — all automation is via Playwright",
+    "Audio generation is async and takes 2-5 minutes per overview",
+    "Max 50 sources per notebook, max 500K words per source",
+    "Selectors may change — update this file when NotebookLM UI updates"
+  ]
+}

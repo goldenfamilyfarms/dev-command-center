@@ -1,0 +1,13 @@
+{
+  "name": "example_login",
+  "base_url": "https://example.com/login",
+  "created_at": "2026-04-24T00:00:00",
+  "description": "Example reusable login flow. Replace selectors and URL before use.",
+  "steps": [
+    { "action": "goto", "url": "https://example.com/login", "note": "Open login page" },
+    { "action": "fill", "selector": "input[name='username']", "value": "YOUR_USERNAME", "note": "Use environment variables for real secrets" },
+    { "action": "fill", "selector": "input[name='password']", "value": "YOUR_PASSWORD", "note": "Use environment variables for real secrets" },
+    { "action": "click", "selector": "button[type='submit']", "note": "Submit login form" },
+    { "action": "assert_visible", "selector": "body", "note": "Replace with a stable post-login selector" }
+  ]
+}

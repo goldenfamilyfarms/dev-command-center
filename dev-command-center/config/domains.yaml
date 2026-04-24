@@ -1,0 +1,167 @@
+# Domain classification rules for the Packet Library scanner.
+# Each domain has a list of keywords. If any keyword appears in the
+# book title or chapter title (case-insensitive), the chapter is tagged.
+# Chapters can belong to multiple domains.
+
+domains:
+  kubernetes:
+    - kubernetes
+    - k8s
+    - kubectl
+    - helm
+    - pod
+    - container orchestration
+    - eks
+    - aks
+    - gke
+    - statefulset
+    - operator
+    - kubelet
+    - kube-proxy
+    - cni
+    - cri
+
+  docker:
+    - docker
+    - container
+    - dockerfile
+    - containerd
+    - runc
+    - oci
+
+  python:
+    - python
+    - django
+    - flask
+    - fastapi
+    - pytest
+    - asyncio
+
+  go:
+    - golang
+    - go programming
+    - goroutine
+    - channel
+    - mastering go
+
+  cpp:
+    - c++
+    - cpp
+    - stl
+    - cmake
+
+  dsa:
+    - algorithm
+    - data structure
+    - sorting
+    - searching
+    - graph
+    - tree
+    - heap
+    - dynamic programming
+    - big o
+    - complexity
+    - hash table
+
+  system_design:
+    - system design
+    - scalability
+    - distributed
+    - microservice
+    - load balancer
+    - caching
+    - sharding
+    - replication
+    - consensus
+    - raft
+    - cap theorem
+
+  cloud_aws:
+    - aws
+    - amazon
+    - ec2
+    - s3
+    - lambda
+    - cloudformation
+    - iam
+    - vpc
+    - rds
+    - dynamodb
+    - solutions architect
+    - aurora
+    - elasticache
+
+  devops:
+    - devops
+    - ci/cd
+    - cicd
+    - jenkins
+    - gitlab ci
+    - github actions
+    - terraform
+    - ansible
+
+  linux:
+    - linux
+    - kernel
+    - namespace
+    - cgroup
+    - ebpf
+    - systemd
+    - operating system
+
+  networking:
+    - networking
+    - tcp
+    - dns
+    - http
+    - tls
+    - vpn
+    - bgp
+    - routing
+
+  databases:
+    - database
+    - sql
+    - nosql
+    - postgresql
+    - mysql
+    - mongodb
+    - redis
+    - cassandra
+    - index
+
+  observability:
+    - observability
+    - monitoring
+    - grafana
+    - datadog
+    - prometheus
+    - loki
+    - tempo
+    - opentelemetry
+    - tracing
+    - metrics
+
+  security:
+    - security
+    - authentication
+    - authorization
+    - rbac
+    - encryption
+    - secrets
+
+  sre:
+    - sre
+    - site reliability
+    - incident
+    - postmortem
+    - slo
+    - error budget
+
+  software_architecture:
+    - architecture
+    - design pattern
+    - clean code
+    - solid
+    - domain driven

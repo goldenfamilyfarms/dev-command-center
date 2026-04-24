@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dev-command-center"
+version = "0.1.0"
+description = "CLI agents for developer workflow automation, logging, Git/MR summaries, Playwright tests, and knowledge capture."
+requires-python = ">=3.10"
+dependencies = [
+  "typer>=0.12.0",
+  "rich>=13.7.0",
+  "pydantic>=2.6.0",
+  "python-dotenv>=1.0.0",
+  "GitPython>=3.1.43",
+  "requests>=2.31.0",
+  "PyYAML>=6.0.1",
+]
+
+[project.optional-dependencies]
+playwright = ["playwright>=1.44.0"]
+llm = ["openai>=1.30.0", "anthropic>=0.25.0"]
+notion = ["notion-client>=2.2.1"]
+all = ["playwright>=1.44.0", "openai>=1.30.0", "anthropic>=0.25.0", "notion-client>=2.2.1"]
+
+[project.scripts]
+dcc = "dev_command_center.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

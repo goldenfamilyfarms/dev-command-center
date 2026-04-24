@@ -1,0 +1,8 @@
+vault_path: ./
+default_branch: main
+reports_dir: reports
+logs_dir: logs
+commands_dir: commands
+knowledge_dir: knowledge
+safe_mode: true
+llm_provider: offline
